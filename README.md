@@ -2,7 +2,7 @@
 
 Convertissez une vidéo en animation ASCII couleur et regardez-la dans votre terminal. ASCII Studio traite les images en local et crée un script Python autonome que vous pouvez partager.
 
-[**Télécharger ASCII Studio 4.0 pour macOS**](https://github.com/NOVA1web/ascii-studio/releases/download/v4.0/ASCII_Studio_TUI.zip) · [Notes de version](https://github.com/NOVA1web/ascii-studio/releases/tag/v4.0)
+[**Télécharger ASCII Studio 4.0 pour Windows, macOS et Linux**](https://github.com/NOVA1web/ascii-studio/releases/download/v4.0/ASCII_Studio_Desktop.zip) · [Archive d’origine](https://github.com/NOVA1web/ascii-studio/releases/download/v4.0/ASCII_Studio_TUI.zip)
 
 ![Interface d’ASCII Studio 4.0 dans le terminal avec la démo animée de nébuleuse, le menu et le journal](docs/ascii-studio.png)
 
@@ -15,20 +15,26 @@ Convertissez une vidéo en animation ASCII couleur et regardez-la dans votre ter
 
 La conversion ne conserve pas le son. Les formats acceptés dépendent des codecs disponibles dans OpenCV.
 
-## Installation sur macOS
+## Installation
 
-1. Installez [Python 3 pour macOS](https://www.python.org/downloads/macos/) si nécessaire.
-2. Téléchargez **ASCII_Studio_TUI.zip** depuis la release et décompressez-le dans **Téléchargements**.
-3. Ouvrez Terminal et lancez les commandes suivantes.
+Installez [Python 3](https://www.python.org/downloads/) (3.12 recommandé), puis décompressez **ASCII_Studio_Desktop.zip** dans un dossier où vous pouvez écrire. Ouvrez le dossier **ASCII_Studio_Desktop**. Si vous avez cloné le dépôt, utilisez la racine du clone.
+
+| Système | Démarrage |
+| --- | --- |
+| Windows 10 ou 11 | Double-cliquez sur `Lancer.bat` ou lancez `.\Lancer.bat` dans Windows Terminal avec PowerShell. |
+| macOS | Dans Terminal, exécutez `bash Lancer.command`. |
+| Linux | Dans un terminal avec Bash, exécutez `bash Lancer.command`. Sur Debian ou Ubuntu, installez `python3-venv` si nécessaire. |
+
+Par exemple, sur macOS ou Linux si le dossier se trouve dans `Downloads` :
 
 ```bash
-cd ~/Downloads/ASCII_Studio_TUI
+cd ~/Downloads/ASCII_Studio_Desktop
 bash Lancer.command
 ```
 
-Au premier démarrage, le lanceur crée un environnement local `.venv` et installe NumPy et OpenCV. Cette étape nécessite une connexion Internet. Pour les lancements suivants, réutilisez les mêmes commandes.
+Au premier démarrage, le lanceur crée un environnement local `.venv` et installe NumPy et OpenCV. Une connexion Internet est nécessaire pour cette étape. Les conversions se font ensuite en local.
 
-Si vous avez cloné le dépôt, exécutez `bash Lancer.command` à la racine du clone.
+Le dossier `windows/` adapte le clavier et le terminal Windows. Les deux lanceurs utilisent les mêmes fichiers Python d’origine. Le fichier `LISEZ-MOI.txt` est la notice historique pour macOS et Linux.
 
 Pour profiter des couleurs, utilisez un terminal compatible TrueColor comme iTerm2. Prévoyez au moins 64 colonnes et 23 lignes. Une fenêtre de 150 colonnes sur 45 lignes offre un aperçu plus détaillé.
 
@@ -49,5 +55,6 @@ Appuyez sur **1**, glissez une vidéo dans le terminal et validez avec **Entrée
 Pour lire un export indépendamment de l’application, remplacez le nom ci-dessous par celui du fichier créé.
 
 ```bash
-python3 exports/NOM_ascii.py
+python3 exports/NOM_ascii.py  # macOS et Linux
+py -3 exports/NOM_ascii.py    # Windows avec le lanceur Python
 ```
