@@ -1,0 +1,31 @@
+ASCII STUDIO / CLI v4.0 — macOS et Linux
+=======================================
+100 % terminal. Aucun navigateur, aucun serveur. Réglages automatiques.
+
+INSTALLATION
+Décompresser l'archive, puis dans le Terminal :
+  cd ~/Downloads/ASCII_Studio_TUI
+  bash Lancer.command
+Le lanceur crée un environnement Python local et installe OpenCV/NumPy
+au premier démarrage (connexion Internet nécessaire pour l'installation).
+
+NAVIGATION
+  Flèches haut/bas, Entrée : sélection
+  1 : importer une vidéo (glisser le fichier dans le terminal, puis Entrée)
+  2 ou 3 : ouvrir les conversions enregistrées
+  4 ou F : lecture plein écran
+  Espace : lecture/pause ; R : rejouer ; Q : quitter
+  Échap : fermer le navigateur de conversions
+
+Les vidéos sont converties et exportées automatiquement dans exports/.
+L'export .py contient l'animation et un lecteur autonome sans dépendances :
+  python3 exports/NOM_ascii.py
+La démo au démarrage est une animation de nébuleuse générée localement.
+La conversion ne conserve pas le son. La qualité s'adapte aux vidéos longues.
+
+AFFICHAGE
+Pour retrouver le rendu de la maquette : terminal plein écran, police monospace
+petite (environ 10–12 points), idéalement 150 colonnes et 45 lignes ou plus.
+Utiliser un terminal compatible ANSI TrueColor, par exemple iTerm2 sur Mac.
+Le rendu dépend de la taille des cellules et de la vidéo importée.
+Le lanceur n'a pas été testé sur un Mac physique.
