@@ -1,6 +1,7 @@
 import sys, pathlib, tempfile, contextlib, io
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 if sys.platform == 'win32':
-    sys.path.insert(0, 'windows')
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'windows'))
     import launch
     from unittest.mock import patch
     with patch.object(launch.msvcrt, 'kbhit', return_value=True), patch.object(launch.msvcrt, 'getwch', side_effect=['\xe0','P','\r','\x1b','Q']):
